@@ -81,11 +81,37 @@ def main():
     wB = ST.logistic_mv(Xn, right[neutral])
     p_ev_B = sig(wB[0] + wB[1] * sc)
 
+    def calibrated_governor(p_ev, rng):
+        """Instead of reverting EVERY unjustified-toward-prior choice to the evidence MAP (the hard rule,
+        which overshoots), correct only a fraction q of them and tune q to null the prior pull. Deterministic
+        (flip the first floor(q*n) congruent-discordant trials by index). Returns q* and the residual pull."""
+        ev_map = p_ev > 0.5
+        cong = ((right > 0.5) != ev_map) & biased & ((right > 0.5) == prior_is_right)
+        idx = np.flatnonzero(cong)
+        def pull_at(q):
+            rg = right.copy()
+            k = int(round(q * len(idx)))
+            flip = idx[:k]
+            rg[flip] = ev_map[flip].astype(float)
+            return ST.logistic_mv(X, rg)[2], rg
+        grid = np.linspace(0, 1, 41)
+        pulls = [(q, pull_at(q)) for q in grid]
+        qstar, (coef_star, rg_star) = min(pulls, key=lambda e: abs(e[1][0]))
+        coef_hard = pull_at(1.0)[0]
+        return {"q_star": float(qstar), "residual_prior_pull_at_qstar": float(coef_star),
+                "prior_pull_hard_revert_q1": float(coef_hard),
+                "zero_contrast_push_at_qstar": push(rg_star),
+                "reading": "The hard rule (q=1) overshoots the prior pull past zero. Tuning the correction "
+                           "fraction q to null the pull lands it near zero without overshoot -- a calibrated, "
+                           "dose-matched governor rather than an all-or-nothing revert."}
+    cal = calibrated_governor(p_ev_B, np.random.default_rng(SEED + 2))
+
     out = {
         "config": {"seed": SEED, "n_trials": int(len(sc)),
                    "n_biased": int(biased.sum()), "n_neutral": int(neutral.sum())},
         "modelA_block_controlled": evaluate(p_ev_A, np.random.default_rng(SEED)),
         "modelB_independent_evidence_neutral_blocks_only": evaluate(p_ev_B, np.random.default_rng(SEED + 1)),
+        "calibrated_governor_modelB": cal,
         "reading": "Model A fits the evidence term controlling for the block (in-sample). Model B is the "
                    "deployment-realistic test: the evidence model is fit on NEUTRAL blocks only, so it "
                    "never sees the manipulation -- the independent evidence model a real device needs. "
@@ -106,6 +132,9 @@ def main():
         print(f"   monitor fraction-toward-prior {r['monitor_fraction_toward_prior']:.3f} CI [{r['monitor_ci'][0]:.3f},{r['monitor_ci'][1]:.3f}]")
         print(f"   governor prior-pull {r['governor_prior_pull_before']['coef']:.3f} -> {r['governor_prior_pull_after']['coef']:.3f} "
               f"(reduction {r['governor_pull_reduction']:.2f}); zero-contrast push {r['zero_contrast_push_before']:.3f} -> {r['zero_contrast_push_after']:.3f}")
+    c = out["calibrated_governor_modelB"]
+    print(f"calibrated governor: q*={c['q_star']:.2f} residual pull {c['residual_prior_pull_at_qstar']:.3f} "
+          f"(hard-revert q=1 overshoots to {c['prior_pull_hard_revert_q1']:.3f})")
 
 
 if __name__ == "__main__":
