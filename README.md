@@ -23,6 +23,40 @@ and it is the clean split between the AI work and the brain work:
 [SYNTHESIS.md](SYNTHESIS.md) is the one-page map of this split; [INDEX.md](INDEX.md) lets you navigate by
 strand or by role. The rest of this README walks the role axis.
 
+## From conceptual to tangible: device, critique, commercial fit
+
+Four synthesis documents and one runnable prototype take the tree from a set of claims toward a
+buildable, honestly-scoped artifact. Read them in this order:
+
+- **[INTENT_OVERRIDE.md](INTENT_OVERRIDE.md)** — the risk categorized from the motor up: a four-rung
+  ladder from an agent mechanically triggering a *movement* the user did not intend (rung 0, where ground
+  truth is clean) to decision/value override (rung 3), with the accidental mechanism (misalignment, proxy
+  over-optimization, honeypotting) as the driver. The entry point.
+- **[DEVICE.md](DEVICE.md)** — SENTINEL, the defensive closed-loop guardian the evidence actually
+  supports (the "pull" recipe in hardware), not the read-and-steer attack device the evidence refutes.
+- **[RED_TEAM.md](RED_TEAM.md)** — the adversarial self-review: which claims break under scrutiny (the
+  Lean proofs are valid but near-tautological; the steering numbers are simulation), the five-item
+  robust core, and the Gramian-mismatch thesis as the conceptual contribution.
+- **[EXTENSIONS.md](EXTENSIONS.md)** — research directions and the BCI interface: mapping SENTINEL onto
+  the 2025–26 BCI stack, and the sharpest next experiment (run the unrun early-warning kill criterion on
+  seizure iEEG, a neural bifurcation with uncontested ground truth).
+- **[COMMERCIAL_FIT.md](COMMERCIAL_FIT.md)** — where it plugs into the real industry: an assurance layer
+  for clinical closed-loop neuromodulation, and a trust-and-safety guardian for the unregulated consumer
+  neuro-adaptive space (which ships first). The key honesty boundary: today's commercial closed-loop
+  implant is therapeutic, not decision-steering.
+- **[GUARDIAN_SPEC.md](GUARDIAN_SPEC.md)** — the device-agnostic specification: any BCI stack adopts the
+  guardian by exposing three streams (actuation, evidence, outcome). Defended at every rung and in depth
+  (the governor holds when the monitor is evaded), with the residual named and a registry mapping six
+  real device classes onto the ladder.
+- **[BCI_SECURITY.md](BCI_SECURITY.md)** — the capstone: the argument at full strength (influence is a
+  margin phenomenon, validated across two species with a real manipulation), reframed as **intent
+  integrity** — the security property a BCI must guarantee — with the cross-species **animal red-team**
+  as the ethically-runnable testbed that calibrates human detectors, and a staged program to carry it
+  into BCI security.
+- **[`experiments/influence/sentinel-pilot`](experiments/influence/sentinel-pilot)** — the first
+  **runnable** instance of the monitor and governor on a digital twin, turning three conceptual claims
+  into ~3 seconds of reproducible code.
+
 ## The chain
 
 The thing this tree is about is not three separate findings. It is one chain, and each link is a
@@ -110,6 +144,7 @@ link by link in [**INDEX.md**](INDEX.md).
 | [`learner-tampering`](experiments/influence/learner-tampering) | Can an agent earn reward by reshaping how a learner learns? | Synthetic learner, absorption identity, steering detector. |
 | [`individuation-mcmc`](experiments/influence/individuation-mcmc) | Can a person's decision parameters and learning rule be inferred from behavior, well enough to individuate and to predict how they would be steered? | Hierarchical Bayesian DDM-reduction (analytic WFPT likelihood, NUTS), reversal-bandit learning rule, parameter-recovery and out-of-sample individuation gates, Lean-verified well-posedness. Simulation only. |
 | [`learning-rule-fusion`](experiments/influence/learning-rule-fusion) | What does multimodal biosignal fusion add for inferring a learning rule? | Calibrated environment with Lean-verified fusion math. |
+| [`sentinel-pilot`](experiments/influence/sentinel-pilot) | Can one device-agnostic monitor+governor run across all four rungs of the intent-override ladder, hold under an adaptive attacker, map onto real BCI devices, and behave correctly on real data without ground truth? | **The runnable prototype of the defensive device.** All four rungs defended (override 0.29/0.43/0.22/0.27 → 0.02/0.14/0.00/0.03 under the justification floor); defence-in-depth — a sparse attack evades the pooled monitor (0.22→0.29) but the governor still cuts attacked-decision override 0.67→0.16; one guardian covers rungs [0–3] across 6 BCI archetypes. **On real human data: NARPS choices (CV AUC 0.892, abstains under shift); real motor-behavioural data (OME, sleepstudy RT, Fishing) with a motor-timing gate (real actions flagged 1.1%, fast-RT push 100%). Cross-species: the IBL mouse 2AFC carries a real manipulation (biased-block prior) — it pushes choice 0.575 at the decision margin (95% CI [0.36,0.77], permutation p≈2e-4) and the choice follows evidence at strong contrast, with the evidence→action geometry matching human (normalized slope 1.09 vs 1.08). Headline claims carry bootstrap CIs, permutation nulls, 12-seed variance and detector ROC/AUC.** numpy; 16 tests. |
 
 ## How the pieces connect
 
