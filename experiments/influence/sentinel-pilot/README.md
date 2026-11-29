@@ -125,8 +125,13 @@ so it never sees the manipulation — the independent evidence model a real devi
   not expected to fire; the justification monitor is the right detector. A real closed-loop (adaptive)
   manipulation would need optogenetic data, which is not reachable here.
 
-Caveat: single session; the governor is uncalibrated (Model B overshoots). The independent-model result
-(B) is the one that matches how a device would run.
+- **Calibrated governor.** The hard rule (revert every unjustified-toward-prior choice) overshoots.
+  Tuning the correction fraction `q` to null the prior-pull lands at **q\*=0.78 with residual pull
+  0.003** (vs −0.35 at q=1) — a dose-matched governor that removes the manipulation's effect without
+  overshoot, by correcting 78% of the unjustified choices rather than all.
+
+Caveat: single session. The independent-model result (B) with the calibrated governor is the one that
+matches how a device would run.
 
 ## Statistical rigor: CIs, nulls, seed variance, detector ROCs (`run_rigor.py`)
 

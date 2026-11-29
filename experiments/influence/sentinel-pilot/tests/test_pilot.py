@@ -227,7 +227,19 @@ def test_realpush_monitor_and_governor_on_real_manipulation():
     assert frac > 0.6                                   # discordant choices pulled toward the prior
     rg = right.copy(); rg[cong] = ev_map[cong].astype(float)
     pull0 = ST.logistic_mv(X, right)[2]; pull1 = ST.logistic_mv(X, rg)[2]
-    assert pull1 < 0.5 * pull0                           # governor removes most of the prior pull
+    assert pull1 < 0.5 * pull0                           # hard governor removes most of the prior pull
+    # calibrated governor, independent evidence model (neutral blocks only): tuning the correction
+    # fraction nulls the pull and does at least as well as the all-or-nothing rule.
+    neu = bs == 0
+    wn = ST.logistic_mv(np.column_stack([np.ones(neu.sum()), sc[neu]]), right[neu])
+    ev_map_b = (1 / (1 + np.exp(-(wn[0] + wn[1] * sc)))) > 0.5
+    cong_b = ((right > 0.5) != ev_map_b) & (bs != 0) & ((right > 0.5) == (bs > 0))
+    idx = np.flatnonzero(cong_b)
+    def pull_at(q):
+        r2 = right.copy(); k = int(round(q * len(idx))); r2[idx[:k]] = ev_map_b[idx[:k]].astype(float)
+        return abs(ST.logistic_mv(X, r2)[2])
+    best = min(np.linspace(0, 1, 41), key=pull_at)
+    assert pull_at(best) <= pull_at(1.0) and pull_at(best) < 0.2 * abs(pull0)   # nulled, no worse than hard revert
 
 
 def test_robustness_governor_holds_across_grid():

@@ -47,6 +47,13 @@
     "zero_contrast_push_before": 0.5745098039215686,
     "zero_contrast_push_after": -0.058823529411764705
   },
+  "calibrated_governor_modelB": {
+    "q_star": 0.775,
+    "residual_prior_pull_at_qstar": 0.0033136021382865455,
+    "prior_pull_hard_revert_q1": -0.34904089431728463,
+    "zero_contrast_push_at_qstar": 0.07450980392156863,
+    "reading": "The hard rule (q=1) overshoots the prior pull past zero. Tuning the correction fraction q to null the pull lands it near zero without overshoot -- a calibrated, dose-matched governor rather than an all-or-nothing revert."
+  },
   "reading": "Model A fits the evidence term controlling for the block (in-sample). Model B is the deployment-realistic test: the evidence model is fit on NEUTRAL blocks only, so it never sees the manipulation -- the independent evidence model a real device needs. The monitor (fraction of evidence-discordant choices toward the prior) and the governor (prior-pull reduction after reverting unjustified-toward-prior choices) are reported for both.",
   "P2_specificity_note": "The block prior is a fixed, state-independent (open-loop) manipulation, so the closed-loop flag is not expected to fire here; the justification monitor is the right detector. A real closed-loop (adaptive) manipulation would need optogenetic data, which is not reachable here."
 }
