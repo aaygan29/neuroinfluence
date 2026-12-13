@@ -1,0 +1,100 @@
+{
+ "exact_three_voter": {
+  "counterexample_dominant_member": {
+   "accuracies": [
+    0.95,
+    0.55,
+    0.55
+   ],
+   "best_single": 0.95,
+   "unweighted_majority": 0.7727,
+   "logodds_weighted_majority": 0.95,
+   "condition_value": -0.17725,
+   "condition_predicts_gain": false,
+   "gain_observed": false
+  },
+  "equal_members": {
+   "accuracies": [
+    0.65,
+    0.65,
+    0.65
+   ],
+   "best_single": 0.65,
+   "unweighted_majority": 0.7183,
+   "logodds_weighted_majority": 0.7183,
+   "condition_value": 0.06825,
+   "condition_predicts_gain": true,
+   "gain_observed": true
+  },
+  "submitted_paper_like": {
+   "accuracies": [
+    0.58,
+    0.56,
+    0.55
+   ],
+   "best_single": 0.58,
+   "unweighted_majority": 0.5945,
+   "logodds_weighted_majority": 0.5945,
+   "condition_value": 0.01452,
+   "condition_predicts_gain": true,
+   "gain_observed": true
+  }
+ },
+ "three_voter_gain_condition": "p2*p3 + p1*(p2 + p3 - 1 - 2*p2*p3) > 0",
+ "correct_theorem": "Nitzan & Paroush (1982): log-odds weighted majority is optimal under conditional independence with known accuracies, hence >= best single member. Unweighted majority has no such guarantee.",
+ "correlated_errors_sim": [
+  {
+   "error_correlation_latent_rho": 0.0,
+   "single_acc": 0.6485,
+   "majority_acc": 0.718
+  },
+  {
+   "error_correlation_latent_rho": 0.2,
+   "single_acc": 0.6511,
+   "majority_acc": 0.6969
+  },
+  {
+   "error_correlation_latent_rho": 0.4,
+   "single_acc": 0.6473,
+   "majority_acc": 0.6802
+  },
+  {
+   "error_correlation_latent_rho": 0.6,
+   "single_acc": 0.6516,
+   "majority_acc": 0.6713
+  },
+  {
+   "error_correlation_latent_rho": 0.8,
+   "single_acc": 0.6505,
+   "majority_acc": 0.6591
+  },
+  {
+   "error_correlation_latent_rho": 1.0,
+   "single_acc": 0.6499,
+   "majority_acc": 0.6499
+  }
+ ],
+ "real_deap_aggregate_liking": {
+  "all_modalities": {
+   "pearson_r": 0.71,
+   "r2_oos": 0.424
+  },
+  "behavior_only": {
+   "pearson_r": -0.218,
+   "r2_oos": -0.085
+  },
+  "brain_only": {
+   "pearson_r": 0.704,
+   "r2_oos": 0.471
+  },
+  "eeg_only": {
+   "pearson_r": 0.704,
+   "r2_oos": 0.471
+  },
+  "peripheral_only": {
+   "pearson_r": -0.529,
+   "r2_oos": -0.25
+  }
+ },
+ "real_data_answer": "On DEAP, EEG alone (r=0.704) ~ all modalities (r=0.710); fusion gives no material gain over the best single family."
+}

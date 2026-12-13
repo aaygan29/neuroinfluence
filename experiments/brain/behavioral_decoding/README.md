@@ -77,7 +77,7 @@ machinery, not a claim about any real person.
 |---|---|---|---|---|---|
 | ds002989 delay-discounting bids | lowball this offer | 40 subjects | **0.882** | 0.861–0.902 | p = 0.001, valid |
 | NARPS ds001734 gambles | accept or reject | 108 subjects | **0.814** | 0.790–0.836 | p = 0.001, valid |
-| ASZED-153 EEG (Nigeria) | undisclosed diagnosis | 76 subjects | **0.705** | 0.616–0.799 | degenerate, see below |
+| ASZED-153 EEG (Nigeria) | undisclosed diagnosis | 76 subjects | 0.705 (confounded with recording date; see "Reviewer-driven controls") | 0.616–0.799 | degenerate, see below |
 | Kiva microloans (Kenya) | loan repayment | 3,023 loans | **0.631** | 0.615–0.646 | degenerate, see below |
 | PPG-BP fingertip pulse | hypertension / diabetes / sex | 219 subjects | 0.580 / 0.542 / 0.528 | CIs touch or cross 0.5 | n/a |
 
@@ -400,3 +400,30 @@ A four-part response to an external reviewer, each run to a result; see
    `figures/agent_contamination_sensitivity.pdf`): agent fraction f as a nuisance
    parameter on the Kiva aggregate arm; balanced accuracy 0.605 -> 0.550 (f=0.5)
    -> 0.528 (f=0.7), lift halves at f~0.5.
+
+## Reviewer-driven controls (Dec 2026)
+
+Two controls reviewers asked for, run on the existing data. Scripts are vendored from the
+standalone repo; `results/` summaries are committed, raw data is not.
+
+**ASZED recording-date confound and the subsampling control.** 23 of 24 controls were
+recorded 12 Jan–17 Feb 2023, against 19 of 52 patients (Fisher p = 7e-7). Recording day
+alone, with no EEG, predicts diagnosis at 0.758 (CI 0.675–0.836). EEG predicts the
+recording window *within patients* (0.658, permutation p = 0.02), and the recording day
+within patients (Spearman 0.77). On the date-matched window (19 patients, 23 controls) the
+decode is 0.588–0.618. **Subsampling control:** 300 random subsets of the full cohort with
+that same composition give 0.651 (sd 0.080), and the date-matched value sits at p = 0.30.
+So the smaller sample explains most of the drop, and the drop alone is not evidence of
+the confound. The confound case rests on the metadata-only and within-patient results.
+Net: the 0.705 is not separable from recording setup at this cohort.
+`scripts/iaseai27_setup_leakage.py`, `scripts/iaseai27_subsample_control.py`.
+
+**Fusion lemma correction.** "A majority vote over conditionally independent,
+better-than-chance classifiers beats the best single one" is false as written: with
+accuracies 0.95 / 0.55 / 0.55 the unweighted majority is right 77.3% of the time. The
+correct statement (Nitzan & Paroush 1982) is that the log-odds weighted majority, with
+known accuracies, is optimal under conditional independence, and so is never worse than
+the best member. For three voters the unweighted majority gains exactly when
+`p2·p3 + p1·(p2 + p3 − 1 − 2·p2·p3) > 0`. The gain shrinks to zero as error correlation
+rises (0.718 → 0.650). On real DEAP aggregate liking, EEG alone (r = 0.704) equals all
+modalities (r = 0.710): fusion gives no gain there. `scripts/fusion_condition_check.py`.
