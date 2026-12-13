@@ -1,0 +1,583 @@
+{
+  "aggregate": {
+    "all_modalities": {
+      "modalities": "behavior,eeg,peripheral",
+      "n_features": 182.0,
+      "n_stimuli": 40.0,
+      "pearson_p": 2.839979790134266e-07,
+      "pearson_r": 0.7102886523281688,
+      "r2_out_of_sample": 0.42385351891627054,
+      "rmse": 0.8800029876350555,
+      "spearman_p": 4.103648108800842e-09,
+      "spearman_r": 0.7757973733583491
+    },
+    "behavior_only": {
+      "modalities": "behavior",
+      "n_features": 2.0,
+      "n_stimuli": 40.0,
+      "pearson_p": 0.17703550690427966,
+      "pearson_r": -0.21777772421071234,
+      "r2_out_of_sample": -0.08515240363753929,
+      "rmse": 1.2077111005894419,
+      "spearman_p": 0.10383425212158427,
+      "spearman_r": -0.26097560975609757
+    },
+    "brain_only": {
+      "modalities": "eeg",
+      "n_features": 148.0,
+      "n_stimuli": 40.0,
+      "pearson_p": 4.0604941609496485e-07,
+      "pearson_r": 0.7037902448128365,
+      "r2_out_of_sample": 0.47108808497833055,
+      "rmse": 0.8431587766997647,
+      "spearman_p": 1.186476137544592e-08,
+      "spearman_r": 0.7611632270168857
+    },
+    "eeg_only": {
+      "modalities": "eeg",
+      "n_features": 148.0,
+      "n_stimuli": 40.0,
+      "pearson_p": 4.0604941609496485e-07,
+      "pearson_r": 0.7037902448128365,
+      "r2_out_of_sample": 0.47108808497833055,
+      "rmse": 0.8431587766997647,
+      "spearman_p": 1.186476137544592e-08,
+      "spearman_r": 0.7611632270168857
+    },
+    "peripheral_only": {
+      "modalities": "peripheral",
+      "n_features": 32.0,
+      "n_stimuli": 40.0,
+      "pearson_p": 0.00044787407669938617,
+      "pearson_r": -0.5290883214705075,
+      "r2_out_of_sample": -0.25035182758780805,
+      "rmse": 1.2963844299659733,
+      "spearman_p": 0.008645548970411102,
+      "spearman_r": -0.4097560975609757
+    }
+  },
+  "config": {
+    "balance": {
+      "auto_recommend": true,
+      "k_neighbors": null,
+      "sampler": null
+    },
+    "data": {
+      "aggregate_outcome_path": null,
+      "align_how": "inner",
+      "modalities": [
+        "eeg",
+        "peripheral",
+        "behavior"
+      ],
+      "outcome_column": "choice",
+      "root": "data/raw",
+      "stimulus_column": "stimulus_id",
+      "subject_column": "subject_id"
+    },
+    "evaluation": {
+      "aggregate_statistic": "mean",
+      "forecast_splits": 5,
+      "forecast_task": "regression",
+      "n_bootstrap": 2000,
+      "n_permutations": 1000,
+      "n_splits_inner": 4,
+      "n_splits_outer": 5
+    },
+    "model": {
+      "base_learner": {},
+      "drop_below_chance": true,
+      "max_features": 1.0,
+      "max_samples": 0.8,
+      "n_bags": {},
+      "reconciliation": "accuracy_weighted",
+      "weight_floor": 0.0,
+      "weight_metric": "balanced_accuracy"
+    },
+    "name": "deap_liking",
+    "output_dir": "results",
+    "seed": 0
+  },
+  "data": {
+    "class_balance": {
+      "0": 0.5666666666666667,
+      "1": 0.43333333333333335
+    },
+    "imbalance_ratio": 1.3076923076923077,
+    "modalities": {
+      "behavior": {
+        "n_features": 2,
+        "provenance": {
+          "aligned_how": "inner",
+          "behavior_mode": "noncircular",
+          "caveat": null,
+          "circular": false,
+          "loader": "DEAPLoader",
+          "modality": "deap",
+          "n_missing_rows": 0,
+          "source": "deap_ratings",
+          "target_excluded": "liking"
+        }
+      },
+      "eeg": {
+        "n_features": 148,
+        "provenance": {
+          "aligned_how": "inner",
+          "asymmetry": true,
+          "bands": [
+            "theta",
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "baseline_corrected": true,
+          "deap_bandpass": [
+            4.0,
+            45.0
+          ],
+          "loader": "DEAPLoader",
+          "modality": "deap",
+          "n_missing_rows": 0,
+          "note": "delta unavailable: DEAP preprocessed data is filtered 4-45 Hz",
+          "sfreq": 128.0,
+          "source": "deap_preprocessed_python"
+        }
+      },
+      "peripheral": {
+        "n_features": 32,
+        "provenance": {
+          "aligned_how": "inner",
+          "baseline_corrected_mean_only": true,
+          "caveat": "generic summary statistics; GSR should be decomposed into tonic and phasic components and the plethysmograph into inter-beat intervals before any autonomic claim",
+          "channels": [
+            "hEOG",
+            "vEOG",
+            "zEMG",
+            "tEMG",
+            "GSR",
+            "Respiration",
+            "Plethysmograph",
+            "Temperature"
+          ],
+          "loader": "DEAPLoader",
+          "modality": "deap",
+          "n_missing_rows": 0,
+          "source": "deap_preprocessed_python",
+          "statistics": [
+            "mean",
+            "std",
+            "slope",
+            "range"
+          ]
+        }
+      }
+    },
+    "n_stimuli": 40,
+    "n_subjects": 12,
+    "n_trials": 480,
+    "synthetic": false
+  },
+  "environment": {
+    "git_commit": "b2cc4cf9aef808dc6e8383cfb2ed0733c6b12112",
+    "git_dirty": false,
+    "numpy": "2.0.0",
+    "platform": "macOS-26.5-arm64-arm-64bit",
+    "python": "3.9.6"
+  },
+  "final_model": {
+    "modality_scores": {
+      "behavior": {
+        "accuracy": 0.5416666666666666,
+        "ap_lift_over_chance": 0.05455011690881656,
+        "average_precision": 0.4878834502421499,
+        "balanced_accuracy": 0.5254524886877828,
+        "brier": 0.2655498804532836,
+        "f1": 0.4329896907216495,
+        "fn": 124.0,
+        "fp": 96.0,
+        "majority_baseline_accuracy": 0.5666666666666667,
+        "mcc": 0.05210501057189061,
+        "n": 480.0,
+        "positive_rate": 0.43333333333333335,
+        "roc_auc": 0.555438701923077,
+        "sensitivity": 0.40384615384615385,
+        "specificity": 0.6470588235294118,
+        "tn": 176.0,
+        "tp": 84.0
+      },
+      "eeg": {
+        "accuracy": 0.6854166666666667,
+        "ap_lift_over_chance": 0.2690072041890339,
+        "average_precision": 0.7023405375223672,
+        "balanced_accuracy": 0.6817024886877828,
+        "brier": 0.21473666647923548,
+        "f1": 0.6430260047281324,
+        "fn": 72.0,
+        "fp": 79.0,
+        "majority_baseline_accuracy": 0.5666666666666667,
+        "mcc": 0.36213026620710914,
+        "n": 480.0,
+        "positive_rate": 0.43333333333333335,
+        "roc_auc": 0.7463942307692308,
+        "sensitivity": 0.6538461538461539,
+        "specificity": 0.7095588235294118,
+        "tn": 193.0,
+        "tp": 136.0
+      },
+      "peripheral": {
+        "accuracy": 0.5270833333333333,
+        "ap_lift_over_chance": 0.02228139750993663,
+        "average_precision": 0.45561473084327,
+        "balanced_accuracy": 0.5069287330316742,
+        "brier": 0.2644836607954648,
+        "f1": 0.39466666666666667,
+        "fn": 134.0,
+        "fp": 93.0,
+        "majority_baseline_accuracy": 0.5666666666666667,
+        "mcc": 0.01441682208127088,
+        "n": 480.0,
+        "positive_rate": 0.43333333333333335,
+        "roc_auc": 0.506133342760181,
+        "sensitivity": 0.3557692307692308,
+        "specificity": 0.6580882352941176,
+        "tn": 179.0,
+        "tp": 74.0
+      }
+    },
+    "modality_specs": {
+      "behavior": {
+        "base_learner": "gradient_boosting",
+        "class_weight": null,
+        "k_neighbors": 5,
+        "max_features": 1.0,
+        "max_samples": 0.8,
+        "modality": "behavior",
+        "n_bags": 25,
+        "sampler": "none",
+        "seed": 0
+      },
+      "eeg": {
+        "base_learner": "elasticnet",
+        "class_weight": null,
+        "k_neighbors": 5,
+        "max_features": 1.0,
+        "max_samples": 0.8,
+        "modality": "eeg",
+        "n_bags": 25,
+        "sampler": "none",
+        "seed": 0
+      },
+      "peripheral": {
+        "base_learner": "logistic",
+        "class_weight": null,
+        "k_neighbors": 5,
+        "max_features": 1.0,
+        "max_samples": 0.8,
+        "modality": "peripheral",
+        "n_bags": 25,
+        "sampler": "none",
+        "seed": 0
+      }
+    },
+    "n_splits": 4,
+    "reconciliation": "accuracy_weighted",
+    "seed": 0,
+    "weight_metric": "balanced_accuracy",
+    "weights": {
+      "behavior": 0.1188903566710701,
+      "eeg": 0.8487450462351387,
+      "peripheral": 0.032364597093791164
+    },
+    "weights_degenerate": false
+  },
+  "individual": {
+    "bootstrap_ci": {
+      "hi": 0.7122477262722234,
+      "lo": 0.6198283429055715,
+      "metric": "balanced_accuracy",
+      "n_valid_boot": 2000.0,
+      "point": 0.6645927601809956
+    },
+    "folds": [
+      {
+        "fold": 0,
+        "metrics": {
+          "accuracy": 0.7,
+          "ap_lift_over_chance": 0.2726197499920857,
+          "average_precision": 0.7476197499920857,
+          "balanced_accuracy": 0.6917293233082706,
+          "brier": 0.2033509333606006,
+          "f1": 0.625,
+          "fn": 27.0,
+          "fp": 9.0,
+          "majority_baseline_accuracy": 0.525,
+          "mcc": 0.40883815970729953,
+          "n": 120.0,
+          "positive_rate": 0.475,
+          "roc_auc": 0.7541074909495962,
+          "sensitivity": 0.5263157894736842,
+          "specificity": 0.8571428571428571,
+          "tn": 54.0,
+          "tp": 30.0
+        },
+        "n_test": 120,
+        "n_train": 360,
+        "test_subjects": [
+          "s01",
+          "s03",
+          "s08"
+        ],
+        "weights": {
+          "behavior": 0.2411724608043627,
+          "eeg": 0.7588275391956373,
+          "peripheral": 0.0
+        },
+        "weights_degenerate": false
+      },
+      {
+        "fold": 1,
+        "metrics": {
+          "accuracy": 0.6833333333333333,
+          "ap_lift_over_chance": 0.268404980182023,
+          "average_precision": 0.6267383135153564,
+          "balanced_accuracy": 0.6864995469646633,
+          "brier": 0.21317751601442606,
+          "f1": 0.6122448979591837,
+          "fn": 13.0,
+          "fp": 25.0,
+          "majority_baseline_accuracy": 0.6416666666666667,
+          "mcc": 0.35896271735141627,
+          "n": 120.0,
+          "positive_rate": 0.35833333333333334,
+          "roc_auc": 0.7535487768045908,
+          "sensitivity": 0.6976744186046512,
+          "specificity": 0.6753246753246753,
+          "tn": 52.0,
+          "tp": 30.0
+        },
+        "n_test": 120,
+        "n_train": 360,
+        "test_subjects": [
+          "s07",
+          "s09",
+          "s11"
+        ],
+        "weights": {
+          "behavior": 0.0,
+          "eeg": 1.0,
+          "peripheral": 0.0
+        },
+        "weights_degenerate": false
+      },
+      {
+        "fold": 2,
+        "metrics": {
+          "accuracy": 0.6,
+          "ap_lift_over_chance": 0.18793242573975727,
+          "average_precision": 0.6379324257397573,
+          "balanced_accuracy": 0.5883838383838385,
+          "brier": 0.2470031891253361,
+          "f1": 0.5151515151515151,
+          "fn": 19.0,
+          "fp": 13.0,
+          "majority_baseline_accuracy": 0.55,
+          "mcc": 0.1816497536376887,
+          "n": 80.0,
+          "positive_rate": 0.45,
+          "roc_auc": 0.6357323232323233,
+          "sensitivity": 0.4722222222222222,
+          "specificity": 0.7045454545454546,
+          "tn": 31.0,
+          "tp": 17.0
+        },
+        "n_test": 80,
+        "n_train": 400,
+        "test_subjects": [
+          "s02",
+          "s06"
+        ],
+        "weights": {
+          "behavior": 0.22062134173795594,
+          "eeg": 0.7793786582620441,
+          "peripheral": 0.0
+        },
+        "weights_degenerate": false
+      },
+      {
+        "fold": 3,
+        "metrics": {
+          "accuracy": 0.6625,
+          "ap_lift_over_chance": 0.2577227303206546,
+          "average_precision": 0.8077227303206547,
+          "balanced_accuracy": 0.6805555555555556,
+          "brier": 0.2187674309382291,
+          "f1": 0.6197183098591549,
+          "fn": 22.0,
+          "fp": 5.0,
+          "majority_baseline_accuracy": 0.55,
+          "mcc": 0.37992565711005494,
+          "n": 80.0,
+          "positive_rate": 0.55,
+          "roc_auc": 0.7575757575757577,
+          "sensitivity": 0.5,
+          "specificity": 0.8611111111111112,
+          "tn": 31.0,
+          "tp": 22.0
+        },
+        "n_test": 80,
+        "n_train": 400,
+        "test_subjects": [
+          "s04",
+          "s10"
+        ],
+        "weights": {
+          "behavior": 0.19257540603248263,
+          "eeg": 0.8074245939675173,
+          "peripheral": 0.0
+        },
+        "weights_degenerate": false
+      },
+      {
+        "fold": 4,
+        "metrics": {
+          "accuracy": 0.7125,
+          "ap_lift_over_chance": 0.3648238124807692,
+          "average_precision": 0.7148238124807692,
+          "balanced_accuracy": 0.7376373626373627,
+          "brier": 0.19350698270920955,
+          "f1": 0.6666666666666666,
+          "fn": 5.0,
+          "fp": 18.0,
+          "majority_baseline_accuracy": 0.65,
+          "mcc": 0.4535249405778557,
+          "n": 80.0,
+          "positive_rate": 0.35,
+          "roc_auc": 0.8070054945054945,
+          "sensitivity": 0.8214285714285714,
+          "specificity": 0.6538461538461539,
+          "tn": 34.0,
+          "tp": 23.0
+        },
+        "n_test": 80,
+        "n_train": 400,
+        "test_subjects": [
+          "s05",
+          "s12"
+        ],
+        "weights": {
+          "behavior": 0.06169665809768674,
+          "eeg": 0.9074550128534699,
+          "peripheral": 0.03084832904884337
+        },
+        "weights_degenerate": false
+      }
+    ],
+    "per_modality_pooled": {
+      "behavior": {
+        "accuracy": 0.5333333333333333,
+        "ap_lift_over_chance": 0.058999722786184094,
+        "average_precision": 0.49233305611951744,
+        "balanced_accuracy": 0.5164027149321267,
+        "brier": 0.272700844946982,
+        "f1": 0.41968911917098445,
+        "fn": 127.0,
+        "fp": 97.0,
+        "majority_baseline_accuracy": 0.5666666666666667,
+        "mcc": 0.03365490583456822,
+        "n": 480.0,
+        "positive_rate": 0.43333333333333335,
+        "roc_auc": 0.5325314621040724,
+        "sensitivity": 0.3894230769230769,
+        "specificity": 0.6433823529411765,
+        "tn": 175.0,
+        "tp": 81.0
+      },
+      "eeg": {
+        "accuracy": 0.6666666666666666,
+        "ap_lift_over_chance": 0.2538428286036205,
+        "average_precision": 0.6871761619369539,
+        "balanced_accuracy": 0.6589366515837104,
+        "brier": 0.22229522032304105,
+        "f1": 0.6097560975609756,
+        "fn": 83.0,
+        "fp": 77.0,
+        "majority_baseline_accuracy": 0.5666666666666667,
+        "mcc": 0.3190598022652185,
+        "n": 480.0,
+        "positive_rate": 0.43333333333333335,
+        "roc_auc": 0.7251307975113122,
+        "sensitivity": 0.6009615384615384,
+        "specificity": 0.7169117647058824,
+        "tn": 195.0,
+        "tp": 125.0
+      },
+      "peripheral": {
+        "accuracy": 0.51875,
+        "ap_lift_over_chance": 0.006534302890913557,
+        "average_precision": 0.4398676362242469,
+        "balanced_accuracy": 0.5007070135746606,
+        "brier": 0.26998202617304645,
+        "f1": 0.3968668407310705,
+        "fn": 132.0,
+        "fp": 99.0,
+        "majority_baseline_accuracy": 0.5666666666666667,
+        "mcc": 0.0014558107550386513,
+        "n": 480.0,
+        "positive_rate": 0.43333333333333335,
+        "roc_auc": 0.4996641685520362,
+        "sensitivity": 0.36538461538461536,
+        "specificity": 0.6360294117647058,
+        "tn": 173.0,
+        "tp": 76.0
+      }
+    },
+    "permutation_test": {
+      "metric": "balanced_accuracy",
+      "n_perm": 1000.0,
+      "null_mean": 0.48778280542986424,
+      "null_sd": 0.021261928376521338,
+      "observed": 0.6645927601809956,
+      "p_value": 0.000999000999000999
+    },
+    "pooled_metrics": {
+      "accuracy": 0.675,
+      "ap_lift_over_chance": 0.22769664627750152,
+      "average_precision": 0.6610299796108349,
+      "balanced_accuracy": 0.6645927601809956,
+      "brier": 0.21401171280588577,
+      "f1": 0.61,
+      "fn": 86.0,
+      "fp": 70.0,
+      "majority_baseline_accuracy": 0.5666666666666667,
+      "mcc": 0.33297374080603565,
+      "n": 480.0,
+      "positive_rate": 0.43333333333333335,
+      "roc_auc": 0.725873161764706,
+      "sensitivity": 0.5865384615384616,
+      "specificity": 0.7426470588235294,
+      "tn": 202.0,
+      "tp": 122.0
+    },
+    "weight_stability": {
+      "behavior": {
+        "max": 0.2411724608043627,
+        "mean": 0.1432131733344976,
+        "min": 0.0,
+        "sd": 0.0950574897911805
+      },
+      "eeg": {
+        "max": 1.0,
+        "mean": 0.8506171608557336,
+        "min": 0.7588275391956373,
+        "sd": 0.09045621126402112
+      },
+      "peripheral": {
+        "max": 0.03084832904884337,
+        "mean": 0.006169665809768674,
+        "min": 0.0,
+        "sd": 0.012339331619537349
+      }
+    }
+  },
+  "name": "deap_liking"
+}

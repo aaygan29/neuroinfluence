@@ -1,0 +1,34 @@
+{
+ "question": "Is the date-matched drop explained by smaller n? (reviewer SUpr, IASEAI'27 #107)",
+ "decoder": "standardised L2 logistic (C=0.05, balanced), 5-fold StratifiedGroupKFold by subject, epoch-level balanced accuracy",
+ "composition": {
+  "patients_in_window": 19,
+  "patients_out_window": 33,
+  "controls_in_window": 23,
+  "controls_out_window": 1
+ },
+ "full_cohort_bal_acc_5seed": 0.68586115527292,
+ "date_matched_bal_acc_5seed": 0.6083524027459954,
+ "null_size_matched_any_date": {
+  "n_draws": 300,
+  "n_patients": 19,
+  "n_controls": 23,
+  "mean": 0.6513216904068142,
+  "sd": 0.08001265160585978,
+  "pct2.5": 0.4808039725324092,
+  "pct97.5": 0.802286964096349,
+  "p_observed_or_lower": 0.3023255813953488
+ },
+ "confound_max_patients_outside_window": {
+  "n_draws": 300,
+  "n_patients": 19,
+  "n_controls": 23,
+  "mean": 0.7010183778133973,
+  "sd": 0.07117160630398123,
+  "pct2.5": 0.5515019594794439,
+  "pct97.5": 0.8060924551638836,
+  "p_observed_or_lower": 0.15614617940199335
+ },
+ "result_2026_12_12": "Size-matched null mean 0.651 (sd 0.080); date-matched 0.608 is not in its lower tail (p=0.30), so the smaller n explains most of the drop from the full-cohort value. The date-matched drop alone is NOT evidence for the recording-date confound; that case rests on metadata-only prediction (recording day 0.758) and EEG predicting the recording window within patients.",
+ "interpretation_rule": "If the date-matched value sits in the lower tail of the size-matched null (p_observed_or_lower < 0.05), smaller n does not explain the drop; the subjects who share a recording window are specifically harder to separate."
+}

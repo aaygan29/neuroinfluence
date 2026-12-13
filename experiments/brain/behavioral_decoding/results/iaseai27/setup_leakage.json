@@ -1,0 +1,387 @@
+{
+ "a_contingency": {
+  "device": {
+   "counts_subjects": {
+    "Control": {
+     "Contec_KT88_-2": 24
+    },
+    "Patient": {
+     "Contec_KT88_-2": 52
+    }
+   },
+   "fisher": null,
+   "counts_epochs_by_group(0=ctrl,1=pat)": {
+    "0": {
+     "Contec_KT88_-2": 51
+    },
+    "1": {
+     "Contec_KT88_-2": 185
+    }
+   }
+  },
+  "sfreq_native": {
+   "counts_subjects": {
+    "Control": {
+     "100.0": 0,
+     "200.0": 24
+    },
+    "Patient": {
+     "100.0": 3,
+     "200.0": 49
+    }
+   },
+   "fisher": {
+    "odds_ratio": 0.0,
+    "fisher_p": 0.5473115220483642
+   }
+  },
+  "node": {
+   "counts_subjects": {
+    "Control": {
+     "OAUTHC_IFE_ILESA": 24
+    },
+    "Patient": {
+     "OAUTHC_IFE_ILESA": 52
+    }
+   },
+   "fisher": null
+  },
+  "subset": {
+   "counts_subjects": {
+    "Control": {
+     "subset_1": 24
+    },
+    "Patient": {
+     "subset_1": 52
+    }
+   },
+   "fisher": null
+  },
+  "session": {
+   "counts_subjects": {
+    "Control": {
+     "1": 23,
+     "2": 0,
+     "3": 1
+    },
+    "Patient": {
+     "1": 47,
+     "2": 5,
+     "3": 0
+    }
+   },
+   "fisher": null,
+   "chi2": {
+    "stat": 4.527289377289377,
+    "p": 0.10397085196980747
+   }
+  },
+  "in_window": {
+   "counts_subjects": {
+    "Control": {
+     "0": 1,
+     "1": 23
+    },
+    "Patient": {
+     "0": 33,
+     "1": 19
+    }
+   },
+   "fisher": {
+    "odds_ratio": 0.025032938076416336,
+    "fisher_p": 7.081748084698108e-07
+   },
+   "counts_epochs_by_group(0=ctrl,1=pat)": {
+    "0": {
+     "0": 5,
+     "1": 46
+    },
+    "1": {
+     "0": 147,
+     "1": 38
+    }
+   }
+  },
+  "gender": {
+   "counts_subjects": {
+    "Control": {
+     "F": 18,
+     "M": 6
+    },
+    "Patient": {
+     "F": 32,
+     "M": 20
+    }
+   },
+   "fisher": {
+    "odds_ratio": 1.875,
+    "fisher_p": 0.30502731705868036
+   }
+  },
+  "language": {
+   "counts_subjects": {
+    "Control": {
+     "English": 22,
+     "Pidgin": 0,
+     "Yoruba": 2
+    },
+    "Patient": {
+     "English": 25,
+     "Pidgin": 1,
+     "Yoruba": 26
+    }
+   },
+   "fisher": null,
+   "chi2": {
+    "stat": 13.244914659808277,
+    "p": 0.0013301582885214885
+   }
+  },
+  "month": {
+   "Control": {
+    "2022-10": 0,
+    "2022-11": 0,
+    "2023-01": 12,
+    "2023-02": 11,
+    "2023-03": 0,
+    "2023-04": 0,
+    "2023-06": 0,
+    "2023-07": 1,
+    "2023-08": 0
+   },
+   "Patient": {
+    "2022-10": 3,
+    "2022-11": 1,
+    "2023-01": 14,
+    "2023-02": 5,
+    "2023-03": 10,
+    "2023-04": 4,
+    "2023-06": 1,
+    "2023-07": 8,
+    "2023-08": 6
+   }
+  },
+  "age": {
+   "patient_median": 39.0,
+   "control_median": 23.0,
+   "mannwhitney_p": 0.0006834409248947235,
+   "auc_patient_gt_control": 0.7435897435897436
+  },
+  "n_epochs": {
+   "patient_median": 2.0,
+   "control_median": 2.0,
+   "mannwhitney_p": 0.00688396912259908,
+   "auc_patient_gt_control": 0.6438301282051282
+  },
+  "days": {
+   "patient_median": 138.5,
+   "control_median": 100.0,
+   "mannwhitney_p": 0.033990657104499056,
+   "auc_patient_gt_control": 0.6522435897435898
+  },
+  "distinct_recording_dates": {
+   "patients": 25,
+   "controls": 9
+  },
+  "n_subjects": {
+   "patients": 52,
+   "controls": 24
+  },
+  "n_epochs_total": {
+   "patients": 185,
+   "controls": 51
+  }
+ },
+ "b_decoding": {
+  "diag_pooled|lr": {
+   "name": "diag_pooled",
+   "decoder": "lr",
+   "n_subjects": 76,
+   "n_epochs": 236,
+   "n_pos_subjects": 52,
+   "n_neg_subjects": 24,
+   "bal_acc_mean_over_seeds": 0.7093905670376259,
+   "bal_acc_seed_sd": 0.02116917533918079,
+   "bal_acc_seedavg_pred": 0.7059353471118177,
+   "ci95_subject_bootstrap": [
+    0.6089615103296621,
+    0.8116915452472989
+   ],
+   "subject_level_bal_acc": 0.7083333333333333,
+   "perm_across_people": {
+    "n_perm": 300,
+    "null_mean": 0.48642660242248925,
+    "null_sd": 0.08094748773023641,
+    "p": 0.009966777408637873
+   }
+  },
+  "diag_equal_length(first2ep)|lr": {
+   "name": "diag_equal_length(first2ep)",
+   "decoder": "lr",
+   "n_subjects": 76,
+   "n_epochs": 152,
+   "n_pos_subjects": 52,
+   "n_neg_subjects": 24,
+   "bal_acc_mean_over_seeds": 0.6942307692307693,
+   "bal_acc_seed_sd": 0.019962057203871838,
+   "bal_acc_seedavg_pred": 0.6963141025641025,
+   "ci95_subject_bootstrap": [
+    0.593844696969697,
+    0.8077293417366945
+   ],
+   "subject_level_bal_acc": 0.6955128205128205
+  },
+  "diag_shared_window|lr": {
+   "name": "diag_shared_window",
+   "decoder": "lr",
+   "n_subjects": 42,
+   "n_epochs": 84,
+   "n_pos_subjects": 19,
+   "n_neg_subjects": 23,
+   "bal_acc_mean_over_seeds": 0.5875286041189931,
+   "bal_acc_seed_sd": 0.022615712415999568,
+   "bal_acc_seedavg_pred": 0.5652173913043479,
+   "ci95_subject_bootstrap": [
+    0.4417482324660634,
+    0.6853782757217037
+   ],
+   "subject_level_bal_acc": 0.5846681922196796,
+   "perm_across_people": {
+    "n_perm": 300,
+    "null_mean": 0.4812261632341724,
+    "null_sd": 0.08565564712411634,
+    "p": 0.15946843853820597
+   }
+  },
+  "diag_shared_window_equal_length|lr": {
+   "name": "diag_shared_window_equal_length",
+   "decoder": "lr",
+   "n_subjects": 42,
+   "n_epochs": 84,
+   "n_pos_subjects": 19,
+   "n_neg_subjects": 23,
+   "bal_acc_mean_over_seeds": 0.5875286041189931,
+   "bal_acc_seed_sd": 0.022615712415999568,
+   "bal_acc_seedavg_pred": 0.5652173913043479,
+   "ci95_subject_bootstrap": [
+    0.4417482324660634,
+    0.6853782757217037
+   ],
+   "subject_level_bal_acc": 0.5846681922196796
+  },
+  "setup_window_within_patients|lr": {
+   "name": "predict in_window within patients only",
+   "decoder": "lr",
+   "n_subjects": 52,
+   "n_epochs": 185,
+   "n_pos_subjects": 19,
+   "n_neg_subjects": 33,
+   "bal_acc_mean_over_seeds": 0.6584496956677409,
+   "bal_acc_seed_sd": 0.05446548713210684,
+   "bal_acc_seedavg_pred": 0.6976369495166488,
+   "ci95_subject_bootstrap": [
+    0.5766834835002241,
+    0.8149253769828991
+   ],
+   "subject_level_bal_acc": 0.6570972886762361,
+   "perm_across_people": {
+    "n_perm": 300,
+    "null_mean": 0.48775001616216884,
+    "null_sd": 0.10242929655028302,
+    "p": 0.019933554817275746
+   }
+  },
+  "setup_date_within_patients|reg": {
+   "name": "predict recording day within patients (ridge)",
+   "n_subjects": 52,
+   "spearman": 0.7687796381236951,
+   "p": 2.2554953146359157e-37
+  },
+  "diag_pooled|ens": {
+   "name": "diag_pooled",
+   "decoder": "ens(repo)",
+   "n_subjects": 76,
+   "n_epochs": 236,
+   "n_pos_subjects": 52,
+   "n_neg_subjects": 24,
+   "bal_acc": 0.7045574986751457,
+   "repo_pooled_balanced_accuracy": 0.7045574986751457,
+   "ci95_subject_bootstrap": [
+    0.6162152255639097,
+    0.7994446548821549
+   ],
+   "subject_level_bal_acc": 0.6410256410256411
+  },
+  "diag_equal_length(first2ep)|ens": {
+   "name": "diag_equal_length(first2ep)",
+   "decoder": "ens(repo)",
+   "n_subjects": 76,
+   "n_epochs": 152,
+   "n_pos_subjects": 52,
+   "n_neg_subjects": 24,
+   "bal_acc": 0.7756410256410255,
+   "repo_pooled_balanced_accuracy": 0.7756410256410255,
+   "ci95_subject_bootstrap": [
+    0.6803825201760821,
+    0.8705954897135229
+   ],
+   "subject_level_bal_acc": 0.7948717948717949
+  },
+  "diag_shared_window|ens": {
+   "name": "diag_shared_window",
+   "decoder": "ens(repo)",
+   "n_subjects": 42,
+   "n_epochs": 84,
+   "n_pos_subjects": 19,
+   "n_neg_subjects": 23,
+   "bal_acc": 0.6178489702517163,
+   "repo_pooled_balanced_accuracy": 0.6178489702517163,
+   "ci95_subject_bootstrap": [
+    0.4806794786096256,
+    0.7386410427807486
+   ],
+   "subject_level_bal_acc": 0.5938215102974829
+  },
+  "diag_shared_window_equal_length|ens": {
+   "name": "diag_shared_window_equal_length",
+   "decoder": "ens(repo)",
+   "n_subjects": 42,
+   "n_epochs": 84,
+   "n_pos_subjects": 19,
+   "n_neg_subjects": 23,
+   "bal_acc": 0.6178489702517163,
+   "repo_pooled_balanced_accuracy": 0.6178489702517163,
+   "ci95_subject_bootstrap": [
+    0.4806794786096256,
+    0.7386410427807486
+   ],
+   "subject_level_bal_acc": 0.5938215102974829
+  }
+ },
+ "b_metadata_only": {
+  "features": [
+   "age",
+   "male",
+   "days",
+   "n_ep"
+  ],
+  "n_subjects": 76,
+  "subject_level_bal_acc_mean": 0.7757211538461538,
+  "sd": 0.021622592813314842,
+  "only_age": 0.6372596153846154,
+  "only_days": 0.7580128205128206,
+  "only_n_ep": 0.6426282051282051
+ },
+ "b_metadata_only_ci": {
+  "day_only": [
+   0.7580128205128205,
+   0.6752941176470588,
+   0.8363729128014842
+  ],
+  "age_sex_day_nepochs": [
+   0.782051282051282,
+   0.6755913220551378,
+   0.8707708333333333
+  ]
+ }
+}
