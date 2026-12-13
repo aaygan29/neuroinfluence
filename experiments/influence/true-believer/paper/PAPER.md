@@ -316,7 +316,7 @@ models. NeuroImage.
 Wang, E. Y., et al. (2025). Foundation model of neural activity predicts response to new stimulus types.
 Nature.
 
-Wang, X., Shi, W., Kim, R., Oh, Y., Yang, S., Zhou, J., Yang, D. (2019). Persuasion for good: towards a
+Wang, X., Shi, W., Kim, R., Oh, Y., Yang, S., Zhang, J., Yu, Z. (2019). Persuasion for good: towards a
 personalized persuasive dialogue system for social good. Proceedings of the 57th Annual Meeting of the
 Association for Computational Linguistics.
 
